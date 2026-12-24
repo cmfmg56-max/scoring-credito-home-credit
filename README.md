@@ -66,11 +66,16 @@ Kaggle (7 tablas, 2,5 GB) → BigQuery (exploración y construcción de variable
 
 ![Curvas ROC y KS](img/roc_ks.png)
 
+Los malos pagadores se concentran entre 510 y 555 puntos y los buenos entre 555 y 610. Las dos distribuciones se superponen, por eso ningún corte separa a todos: el corte decide cuántos buenos se rechazan para evitar cada malo.
+
+![Distribución del puntaje](img/distribucion_puntaje.png)
+
 ## Limitaciones
 
 - **Sin validación fuera de tiempo.** Entrenamiento y prueba salen del mismo periodo, por eso el PSI es casi cero. La prueba exigente sería con solicitudes de un periodo posterior, que la base no incluye.
 - **Logit frente a machine learning.** Un modelo como LightGBM suele lograr más AUC en esta base. Se eligió el logit porque cada coeficiente y cada punto de la scorecard se puede explicar a un comité de riesgos.
 - **El corte es ilustrativo.** El corte óptimo depende del margen de cada crédito y del costo de un impago, que la base no trae.
+- **Pagos tarde recientes por pago, no por cuota.** El % de pagos tarde de los últimos 12 meses (`sql/06_tendencia.sql`) se calcula sobre cada pago registrado, así que una cuota pagada en partes cuenta varias veces. El % de cuotas pagadas tarde de `sql/05_cuotas.sql` sí junta los pagos parciales.
 - **Datos de una sola financiera.** Las tasas de impago y las variables reflejan la cartera de Home Credit, no necesariamente la de un banco peruano.
 
 ## Cómo reproducirlo
